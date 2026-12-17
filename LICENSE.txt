@@ -1,0 +1,13 @@
+TraceVela v0.8.3 | 使用许可 / Terms of use
+
+TraceVela 为专有软件。个人和企业员工可免费使用 Free 的基础功能，无使用期限限制。
+Pro 按单个安装码激活，绑定本机 Windows 用户配置。更换设备或重置配置前请联系支持。
+月付或年付从签发时起算，不自动扣费，不叠加。单个永久激活在本版本上无到期日。
+本许可未授予软件源代码、品牌或再分发权。分享时请提供官方发布页链接。
+随附的第三方组件适用各自的许可，见软件包中的 licenses 目录。
+
+TraceVela is proprietary software. Individuals and employees may use Free indefinitely, including at work.
+A Pro activation is tied to one installation code in a local Windows profile. Contact support before changing devices or resetting the profile.
+Monthly and annual terms begin at issuance, do not stack and do not renew automatically. A permanent activation has no expiry for this version.
+This license grants no rights to the source code, brand or redistribution. Please share the official release link.
+Bundled third-party components retain their own terms. See the licenses folder in the download.

@@ -22,8 +22,6 @@ Open **Releases** and download **TraceVela-0.8.3-win-x64.zip** under **Assets**.
 | Manual overlays and offsets, cursors, statistics and saved views | Yes | Yes |
 | Event alignment, automatic name matching, templates and CSV export | — | Yes |
 
-**Pro per activation** · CNY 29 monthly · CNY 199 annually · CNY 499 for a single permanent activation
-
 Use **升级 Pro** to contact the seller via WeChat and import your license. Send only your plan and installation code privately. Subscriptions start at issuance and do not stack. The app reverts to Free at expiry.
 
 Supports selected MDF4 scalar recordings, including Deflate. Raw bus decoding and online calibration are outside the scope. Limits include 20 million samples per channel, 1 MiB per record and 128 MiB per compressed or decompressed block.

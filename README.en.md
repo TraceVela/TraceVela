@@ -4,7 +4,7 @@
 
 Overlay two test runs, measure response times with A/B cursors and save your analysis layout. TraceVela reads measurements locally and leaves the original files unchanged.
 
-Open **Releases** and download **TraceVela-0.8.3-win-x64.zip** under **Assets**. Extract the entire archive, then run `TraceVela.exe`. The generated source archives contain release materials only.
+Open **Releases** and download **TraceVela-0.8.4-win-x64.zip** under **Assets**. Extract the entire archive, then run `TraceVela.exe`. The generated source archives contain release materials only.
 
 ![Two synthetic deceleration runs with A/B cursors in the Pro interface](images/comparison.png)
 

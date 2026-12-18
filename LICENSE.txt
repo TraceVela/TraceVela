@@ -1,4 +1,4 @@
-TraceVela v0.8.3 | 使用许可 / Terms of use
+TraceVela v0.8.4 | 使用许可 / Terms of use
 
 TraceVela 为专有软件。个人和企业员工可免费使用 Free 的基础功能，无使用期限限制。
 Pro 按单个安装码激活，绑定本机 Windows 用户配置。更换设备或重置配置前请联系支持。

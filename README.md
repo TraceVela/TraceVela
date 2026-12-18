@@ -4,7 +4,7 @@
 
 用双游标测量响应时间，在同一条形区对比两次试验的波形，再把布局保存下来。原始 MF4 只读，日常分析无需注册或联网。
 
-**下载 v0.8.3**　打开本仓库的 **Releases**，在 **Assets** 中下载 `TraceVela-0.8.3-win-x64.zip`。解压后运行 `TraceVela.exe`。GitHub 自动生成的 Source code 压缩包只含发布资料。
+**下载 v0.8.4**　打开本仓库的 **Releases**，在 **Assets** 中下载 `TraceVela-0.8.4-win-x64.zip`。解压后运行 `TraceVela.exe`。GitHub 自动生成的 Source code 压缩包只含发布资料。
 
 ![两次合成减速试验的转速、电流与电压波形](images/comparison.png)
 

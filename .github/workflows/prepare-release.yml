@@ -1,0 +1,74 @@
+name: Prepare TraceVela release
+on:
+  push:
+    branches: ['release-prep/v0.8.4-bot']
+permissions:
+  contents: write
+concurrency: tracevela-draft-v084
+jobs:
+  draft:
+    if: github.repository == 'TraceVela/TraceVela' && github.ref == 'refs/heads/release-prep/v0.8.4-bot'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Verify approved files and create unpublished bot draft
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, subprocess
+          base = 'repos/TraceVela/TraceVela'
+          commit = '0919f332f869ca1ccd072ef7295e7b3844a14aa6'
+          tag = 'v0.8.4'
+          source_id = 487375602
+          approved = {
+              'SHA256SUMS.txt': '6a6d381ec79f7c116026bacd7200784068a8b13aff99edafa5c2864bf1a9270d',
+              'TraceVela-0.8.4-win-x64.zip': '45723f4d53d44dfd6a5d9e8b4e3b4cb0474c16492993cd8604183b577db0fc4f'
+          }
+          def require(ok):
+              if not ok: raise SystemExit('Release verification failed')
+          def api(path='', data=None):
+              args = ['gh','api', base+path]
+              if data is not None: args += ['--method','POST','--input','-']
+              return json.loads(subprocess.check_output(args,input=json.dumps(data).encode() if data else None))
+          def check_repo():
+              repo = api()
+              require(repo['id']==1500881266 and not repo['private'] and api('/commits/main')['sha']==commit)
+          def check_draft(d):
+              require(d['draft'] and d['prerelease'] and d['target_commitish']==commit and d['tag_name']==tag)
+          def bot(a):
+              return a['type']=='Bot' and a['login']=='github-actions[bot]'
+          check_repo()
+          source = api(f'/releases/{source_id}')
+          check_draft(source)
+          require(len(source['assets'])==2 and source['name']=='TraceVela v0.8.4 · Windows x64')
+          require(hashlib.sha256(source['body'].strip().replace(chr(13),'').encode()).hexdigest()=='933d38539d7928b1c7acd9f97399eea0c2202736587718c7dbc66fde16a495a2')
+          for a in source['assets']:
+              name = a['name']
+              require(name in approved and a['state']=='uploaded' and a['digest']=='sha256:'+approved[name])
+              data = subprocess.check_output(['gh','api','-H','Accept: application/octet-stream',base+'/releases/assets/'+str(a['id'])])
+              require(hashlib.sha256(data).hexdigest()==approved[name])
+              pathlib.Path(name).write_bytes(data)
+          drafts = [r for r in api('/releases') if r['tag_name']==tag and r['id']!=source_id]
+          require(len(drafts)<=1)
+          check_repo()
+          d = drafts[0] if drafts else api('/releases',dict(tag_name=tag,target_commitish=commit,name=source['name'],body=source['body'],draft=True,prerelease=True))
+          check_draft(d)
+          require(bot(d['author']) and d['body']==source['body'])
+          path = '/releases/'+str(d['id'])
+          for name, digest in approved.items():
+              r = api(path)
+              check_draft(r)
+              if any(a['name']==name for a in r['assets']): continue
+              url = 'https://uploads.github.com/'+base+path+'/assets?name='+name
+              mime = 'application/zip' if name.endswith('.zip') else 'text/plain'
+              import urllib.request
+              request = urllib.request.Request(url, data=pathlib.Path(name).read_bytes(), headers={'Content-Type':mime,'Authorization':'Bearer '+os.environ['GH_TOKEN']})
+              with urllib.request.urlopen(request,timeout=120) as response: require(response.status==201)
+          r=api(path)
+          check_draft(r)
+          require(len(r['assets'])==2 and all(bot(a['uploader']) and a['digest']=='sha256:'+approved[a['name']] and a['state']=='uploaded' for a in r['assets']))
+          print('Verified bot draft and both digests. No publication.')
+          PY

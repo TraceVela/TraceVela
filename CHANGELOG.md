@@ -1,3 +1,12 @@
+# TraceVela v0.8.5
+
+- 清空本页信号后，8 秒内可撤销。切换页面或更改布局后撤销失效。
+- 在区间统计表中选中信号，高亮对应条形区。底栏显示信号来源、单位与总点数。
+- 时间对齐窗口标记需要重新计算的偏移，模板按页列出匹配结果。点击未读取信号提示可查看原因。
+- 工具栏增加图标，F1 操作速查新增「对齐与对比」，授权窗口简化版本对比。
+
+Undo a cleared page within 8 seconds, highlight a strip from the statistics table and inspect skipped signals. The alignment window flags stale offsets. Template previews now show matches by page.
+
 # TraceVela v0.8.4
 
 - 首次保存安装码时，若默认目录拒绝写入且确认没有旧安装码或授权，自动使用当前用户的备用目录。

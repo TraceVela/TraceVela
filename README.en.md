@@ -4,13 +4,13 @@
 
 Overlay two test runs, measure response times with A/B cursors and save your analysis layout. TraceVela reads measurements locally and leaves the original files unchanged.
 
-Open **Releases** and download **TraceVela-0.8.4-win-x64.zip** under **Assets**. Extract the entire archive, then run `TraceVela.exe`. The generated source archives contain release materials only.
+Open **Releases** and download **TraceVela-0.8.5-win-x64.zip** under **Assets**. Extract the entire archive, then run `TraceVela.exe`. The generated source archives contain release materials only.
 
 ![Two synthetic deceleration runs with A/B cursors in the Pro interface](images/comparison.png)
 
 ## Try the included recordings
 
-1. Choose **双文件对比** (compare two files) on the welcome screen. The demo works in Free.
+1. Choose **示例 → 双文件对比** (compare two files) on the welcome screen. The demo works in Free.
 2. At 30.12 s, compare the measured speed of F1 (1080 rpm) and F2 (1350 rpm) in the second strip.
 3. Right-drag to zoom in. Click to set A and right-click to set B. Double-click to fit the whole recording.
 4. Open your own measurements with Ctrl+O. Search with Ctrl+F, then drag a signal onto a strip to overlay it. Press F1 for the Chinese quick reference.
